@@ -28,6 +28,11 @@ public class BreedItemView : MonoBehaviour
         _button.onClick.AddListener(OnClick);
     }
 
+    private void OnDestroy()
+    {
+        _button.onClick.RemoveListener(OnClick);
+    }
+
     public void Initialize(int index, string breedId, string breedName)
     {
         _breedId = breedId;

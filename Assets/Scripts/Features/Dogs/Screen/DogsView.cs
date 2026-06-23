@@ -30,6 +30,7 @@ public class DogsView : MonoBehaviour
     {
         foreach (var item in _items)
         {
+            item.Clicked -= OnBreedItemClicked;
             Destroy(item.gameObject);
         }
         _items.Clear();
@@ -39,8 +40,13 @@ public class DogsView : MonoBehaviour
     {
         var item = Instantiate(_breedItemPrefab, _content);
         item.Initialize(index, breedId, breedName);
-        item.Clicked += id => BreedClicked?.Invoke(id);
+        item.Clicked += OnBreedItemClicked;
         _items.Add(item);
+    }
+
+    private void OnBreedItemClicked(string id)
+    {
+        BreedClicked?.Invoke(id);
     }
 
     public void ShowPopup(string title, string description)

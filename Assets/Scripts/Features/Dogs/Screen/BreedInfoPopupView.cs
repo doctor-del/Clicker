@@ -21,6 +21,11 @@ public class BreedInfoPopupView : MonoBehaviour
         _okButton.onClick.AddListener(Hide);
     }
 
+    private void OnDestroy()
+    {
+        _okButton.onClick.RemoveListener(Hide);
+    }
+
     public void Show(string title, string description)
     {
         _titleText.text = title;
